@@ -1,0 +1,28 @@
+L 100 of 1000 max radius (display only) 6.542609582969666e-53
+L 200 of 1000 max radius (display only) 1.640627433149017e-51
+L 300 of 1000 max radius (display only) 9.42809763940625e-50
+L 400 of 1000 max radius (display only) 3.916033584810093e-48
+L 500 of 1000 max radius (display only) 1.1125106877141353e-46
+L 100 of 1000 max radius (display only) 1.22310707079412e-23
+L 200 of 1000 max radius (display only) 3.960782181266353e-22
+L 300 of 1000 max radius (display only) 3.520896684427638e-20
+L 400 of 1000 max radius (display only) 1.9777705615098503e-18
+L 500 of 1000 max radius (display only) 6.133780433921735e-17
+L 600 of 1000 max radius (display only) 1.7510222098621517e-25
+L 700 of 1000 max radius (display only) 2.6323612904935836e-23
+L 800 of 1000 max radius (display only) 1.3530492792219504e-20
+L 900 of 1000 max radius (display only) 6.390389558640021e-15
+L 1000 of 1000 max radius (display only) 1.4532045931117927e-12
+R 100 of 300 max radius (display only) 6.103419754551063e-26
+R 200 of 300 max radius (display only) 8.910070836893909e-23
+R 300 of 300 max radius (display only) 3.721245094001255e-17
+det L display only -0.2500000000191856 -0.2499999999808144
+det R display only 0.24999999999999997 0.25000000000000006
+b numerator display only -29.67143799430887 -29.671437994299925
+c numerator display only -35.059669484529415 -35.059669484511694
+trace display only -66575.33179462467 -66575.33178435231
+RETURN CHECK PASSED
+
+real	2m13.082s
+user	2m12.707s
+sys	0m0.012s

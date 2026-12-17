@@ -1,24 +1,45 @@
-# Disproof of Universal Saddle-Center Birth for Symmetric Prograde Cycler Families in the Restricted Three-Body Problem
+# Two strict PC-90171 components with unattained Jacobi suprema
 
-**PC-90171 · Celestial mechanics & dynamical systems**
+**The answer to PC-90171 as stated is no.** Its families are non-singleton connected components of the admissible triples $(x(0),\dot y(0),P)$ at fixed mass and directed counts. The strict tests apply before taking components. [PROOF.md](PROOF.md) proves two different ways a component can lose its upper boundary.
 
-We disprove the universal saddle-center birth conjecture for symmetric prograde cycler families in the planar circular restricted three-body problem (Ross and Roberts-Tsoukkas, *Phys. Rev. E* **114**, L052201, 2026; [arXiv:2606.29189v3](https://arxiv.org/abs/2606.29189v3), p. L052201-4) under **both** the strict connected-component formulation of PC-90171 **and** unrestricted smooth collision-free periodic-orbit continuation:
+| Counts | Mass, rounded | Excluded state at the supremum | What continues |
+|---|---:|---|---|
+| $(5,5)$ | 0.390934402177 | A zero-speed left outer hit with cubic contact | The classical orbit curve continues to higher $C$ with a retrograde left hit. The lower boundary is an inner tangency. |
+| $(5,2)$ | 0.445614001059 | A left-primary collision with finite limiting period | The regularized graph crosses the collision and includes higher-$C$ collision-free orbits with a retrograde left hit. Both ends of the strict arc are collisions. |
 
-1. **Collision-bounded $(5, 2)$ family under unrestricted smooth collision-free continuation ([PROOF.md](PROOF.md) §8, `verify_collision.py`, `boxes.txt`, `verify_return.py`):** At the exact 101-digit rational mass $\mu \approx 0.445614001059 \in (0, 1/2]$ (`boxes.txt`) and $(k_1, k_2) = (5, 2)$, 432-bit exact integer dyadic Taylor-tube and Banach-contraction enclosures certify a real-analytic family of least-period symmetric prograde $(5, 2)$ cyclers parametrized globally by $C \in (C_-, C_+)$ ($\bar C - 10^{-30} < C_- < \bar C < C_+ < \bar C + 10^{-30}$, $\bar C \approx 3.446802962892$) such that **even after dropping all Jacobi, realm, direction, count, transversality, primitivity, and symmetry filters**, its maximal classical collision-free periodic-orbit continuation terminates at both endpoints in genuine physical left-primary collisions ($x_0 = -\mu - \beta(C)^2 \to -\mu$, $\dot y_0 \to -\infty$, finite limiting period $P \in (0, 36.4)$, $dC / ds_{(x_0, C)} \to 1$), with planar return trace $-80000 < \operatorname{tr} D\mathcal P_C < -50000$ throughout $(C_-, C_+)$ ruling out any $+1$ or $-1$ multiplier or symmetry-breaking bifurcation. Its supremum $\sup C = C_+$ is finite and **unattained** on the entire continued classical family.
-2. **Boundary-truncated $(5, 5)$ strict-admissibility component ([PROOF.md](PROOF.md) §§1–7, `verify_pc90171.py`, `Component.lean`):** At $\mu \approx 0.390934402177$ and $(k_1, k_2) = (5, 5)$, 286/320-bit dyadic interval enclosures and four formal Lean 4.35.0 theorems ([Component.lean](Component.lean)) certify a complete connected component $\gamma(J)$ ($J = (Y_*, 0)$, $-5\epsilon < Y_* < -3\epsilon < 0$, $\epsilon = 10^{-25}$, $-0.71 < C'(Y) < -0.68$) of the strict transverse-crossing admissible set $\mathcal A$ bounded by a zero-speed left outer hit at $Y_*$ and an inner tangency at $Y = 0$, on which $\sup_{\gamma(J)} C = C(Y_*)$ is unattained.
+The exact masses are in [the first verifier](verify_pc90171.py) and the middle row of [boxes.txt](boxes.txt). Rounding loses the signs that isolate these components. Neither excluded state is a maximum of the regularized curve.
 
-## Offline Verification
+## A separate question about smooth continuation
 
-Zero-float 286-bit, 320-bit, and 432-bit pure-stdlib Python dyadic interval certificates, unregularized 100-digit `mpmath.iv` physical-time Cartesian cross-check, and Lean 4.35.0 formal verification:
+At equal masses a strict $(6,6)$ germ lies on a collision-free closed curve. Following the **same regular smooth branch** through the intersections gives a global maximum $3.9473<C_{\rm top}<3.9476$ at an exchange pitchfork. The symmetric parent passes through the intersection to larger $C$. Consequently the maximum on this branch does **not** maximize $C$ on the connected set that includes the parent. See the [branch proof](SIX.md), [interval argument](six/CERTIFICATE.md) and [replay](checks/final.log). The two strict-component results above stand independently.
+
+The [exploration](research/README.md) includes bidirectional numerical continuations for the two original examples. Those calculations do not certify their global behavior.
+
+## Reproduction
+
+Run from this directory. The four primary Python interval checks need only the standard library.
 
 ```sh
 python3 -IB verify_pc90171.py
 python3 -IB verify_refined_320bit.py
-sh check_lean.sh
-python3 -IB physical_cartesian_iv_check.py
 python3 -IB verify_collision.py
 python3 -IB verify_return.py
+```
+
+For the independent Cartesian check install mpmath 1.3.0 in the selected interpreter. The Lean script checks four lemmas for $(5,5)$ using Lean 4.35.0 and the matching built Mathlib. Set `MATHLIB_CACHE` to an existing Mathlib `.lake` directory or populate the local Lake project first.
+
+```sh
+python3 -IB physical_cartesian_iv_check.py
+sh check_lean.sh
+```
+
+The separate $(6,6)$ proof uses C++17 with explicitly padded binary64 dyadic balls on Linux, Bash, and Python for coverage checking. The [appendix](six/CERTIFICATE.md) specifies arithmetic assumptions and a parallel replay. The serial command and integrity check are
+
+```sh
+bash six/replay.sh 1
 shasum -a 256 -c SHA256SUMS.txt
 ```
 
-If Mathlib `.olean` artifacts are not pre-populated in `MATHLIB_CACHE`, run `lake exe cache get && lake build` before `sh check_lean.sh`.
+The checksum manifest covers the materials, including the research files and the original transcript. It excludes the manifest itself and the three issue drafts.
+
+The new proof is computer-assisted. The Lean lemmas do not formalize the integrations or the new loop.

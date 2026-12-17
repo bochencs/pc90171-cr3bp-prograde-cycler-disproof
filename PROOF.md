@@ -1,8 +1,20 @@
-# A symmetric prograde cycler component with no maximal Jacobi constant
+# Two strict PC-90171 components with unattained Jacobi suprema
 
-## Result
+## Result and scope
 
-**Theorem.** The answer to PC-90171 is **no**. Use the exact rational mass parameter
+**Theorem.** At the two fixed masses specified below, the strict PC-90171 admissible set has a non-singleton connected component whose supremum of $C$ is unattained. The upper boundary is a zero-speed left outer hit for $(5,5)$ and a left-primary collision for $(5,2)$. Thus the answer to the stated question is **no**.
+
+The definition in PC-90171 is
+
+> A family means a non-singleton connected component of these solutions in $(x(0),\dot y(0),P)$ at fixed $\mu,k_1,k_2$. The strict Jacobi window, confinement and component conventions specify our restricted question; they are not asserted to be equivalent to every use of “cycler”.
+
+Each shooting graph extends beyond its strict upper boundary to higher $C$. The first extension is classical. The second uses the Levi-Civita collision-ejection extension. Neither example decides how a continued family reaches its highest energy parameter $C$.
+
+A separate [equal-mass theorem and proof](SIX.md) gives a $(6,6)$ prograde germ on a closed branch with an exchange pitchfork at its global maximum, under continuation along the same smooth branch. The intersecting parent reaches larger $C$. Its presence is essential to the distinction between a smooth branch and a connected component.
+
+### First example
+
+Use the exact rational mass parameter
 $$
 \mu=0.3909344021767164089710534650760174031189071126866257732574
 $$
@@ -18,7 +30,7 @@ and is **unattained**. The limiting trajectory has zero velocity at its left out
 
 The small scale is intentional. We shoot from a horizontal velocity near a tangency, with two adjustable flight times to symmetry hits. A left outer hit approaching zero speed and an inner tangency cut out a short interval of the shooting curve. This lets a single validated box cover the closure of a whole admissible component. The proof uses no conjecture about global continuation or generic bifurcations.
 
-All decimal constants in the proof and certificate are exact rationals. The mass in `verify_pc90171.py` is written as `MBASE + EPS`. The numerical value of `MBASE` need not be an exact bifurcation parameter.
+All decimal constants in this first proof and certificate are exact rationals. The mass in `verify_pc90171.py` is written as `MBASE + EPS`. The numerical value of `MBASE` need not be an exact bifurcation parameter.
 
 ## 1. Conventions and equations
 
@@ -340,19 +352,11 @@ This implies the asserted enclosure. No admissible member attains the supremum, 
 
 ## 7. Verification
 
-`verify_pc90171.py` (286-bit dyadic integer interval arithmetic, zero floating-point) and `verify_refined_320bit.py` (320-bit dyadic integer interval arithmetic) certify the ODE enclosures, contraction bounds, and monotone slopes using only the Python standard library; `physical_cartesian_iv_check.py` independently verifies the same whole-component counterexample directly in unregularized Cartesian coordinates using 100-digit `mpmath.iv` interval arithmetic. `Component.lean` formalizes the endpoint root bracket, terminal-segment positivity, whole-component openness/closedness criterion, and strict non-attainment of $\sup C$ in Lean 4.35.0 (`sh check_lean.sh`).
+`verify_pc90171.py` (286-bit dyadic integer interval arithmetic, zero floating-point) and `verify_refined_320bit.py` (320-bit dyadic integer interval arithmetic) certify the ODE enclosures, contraction bounds, and monotone slopes using only the Python standard library. `physical_cartesian_iv_check.py` independently verifies the same whole-component counterexample directly in unregularized Cartesian coordinates using 100-digit `mpmath.iv` interval arithmetic. `Component.lean` formalizes the endpoint root bracket, terminal-segment positivity, whole-component openness/closedness criterion, and strict non-attainment of $\sup C$ in Lean 4.35.0 (`sh check_lean.sh`).
 
-## 8. Collision-bounded $(5, 2)$ family under unrestricted collision-free continuation
+## 8. A strict $(5,2)$ component cut off by physical collisions
 
-In the official statement of PC-90171, a family is defined verbatim as:
-
-> *"A family means a non-singleton connected component of these solutions in $(x(0),\dot y(0),P)$ at fixed $\mu,k_1,k_2$. The strict Jacobi window, confinement and component conventions specify our restricted question; they are not asserted to be equivalent to every use of 'cycler'."*
-
-In Part I (§§1–7), the $(5, 5)$ family $\gamma(J)$ with $J = (Y_*, 0)$ ($-5\epsilon < Y_* < -3\epsilon < 0$, $\epsilon = 10^{-25}$, $-0.71 < C'(Y) < -0.68$) resolves this restricted connected-component question directly: $\sup_J C = C(Y_*)$ lies at the excluded zero-speed left outer hit $Y_*$ and is unattained on $\gamma(J)$, while the smooth periodic-orbit curve itself continues regularly past both $Y_*$ (acquiring a retrograde left outer hit $\dot y(0) > 0$) and $Y = 0$.
-
-To establish the **stronger disproof** under unrestricted smooth classical continuation — showing that even when **all** strict admissibility filters (Jacobi window, realm confinement, hit direction, hit counts, axis transversality, primitivity, and symmetry) are dropped, a symmetric prograde cycler family's maximal classical collision-free continuation need not attain its maximal Jacobi constant at a saddle-center — we construct and certify a collision-bounded $(5, 2)$ family.
-
-### 8.1. Statement of the unrestricted collision-bounded theorem
+### 8.1. Statement
 
 Fix the exact rational mass and reference Jacobi constant from the middle row of `boxes.txt`:
 
@@ -362,26 +366,23 @@ Cbar = 3.44680296289234502029598777957903523553846468963759743654808341374269279
 E    = 1e-30
 ```
 
-**Theorem 2.** There exist $C_-, C_+$ satisfying
-$$\bar C - E < C_- < \bar C < C_+ < \bar C + E$$
-and a real-analytic family of least-period symmetric prograde $(5, 2)$ cyclers parametrized globally by $C \in (C_-, C_+)$, all satisfying every strict admissibility condition of PC-90171, such that:
-
-1. **Maximal symmetric and non-symmetric collision-free component:** Its image $\Gamma$ in $(x(0), \dot y(0), P)$ is an entire connected component of the unrestricted set $\mathcal S$ of all collision-free symmetric periodic triples $(x_0, \dot y_0, P)$ ($P > 0$, $y = \dot x = 0$ at $0$ and $P/2$), with no Jacobi, realm, direction, count, transversality, or primitivity filters imposed. Moreover, throughout $(C_-, C_+)$ the fixed-energy planar return map $\mathcal P_C$ satisfies
-   $$-80000 < \operatorname{tr} D\mathcal P_C < -50000,$$
-   so its multipliers are negative, real, and reciprocal ($\lambda \neq \pm 1$, $\lambda^n \neq 1$ for all $n \ge 1$), and saturating $\Gamma$ by arbitrary time-translation phases yields an entire connected component of **all** classical collision-free planar periodic orbit pairs $(z, P)$ at mass $\mu$ without imposing symmetry.
-2. **Collision termination and unattained maximal Jacobi constant:** Its projection to the $(x_0, C)$ plane is the embedded monotone graph $C \mapsto (-\mu - \beta(C)^2, C)$ with $dC / ds_{(x_0, C)} \to 1$ at both ends. As $C \uparrow C_+$ (and as $C \downarrow C_-$), $\beta(C) \to 0^+$, $x_0 \to -\mu$, $\dot y_0 \to -\infty$, and the period $P(C)$ converges to a finite positive limit in $(0, 36.4)$. Neither endpoint is a collision-free periodic solution of the physical CR3BP, so $\sup C = C_+$ is finite and **unattained** on the entire continued classical family (and no saddle-center exists anywhere on the branch).
+**Theorem 2.** There are $C_-,C_+$ with
+$$
+\bar C-E<C_-<\bar C<C_+<\bar C+E
+$$
+and a real-analytic family $\Gamma$ of least-period symmetric prograde $(5,2)$ cyclers parametrized by $C\in(C_-,C_+)$. Its image is an entire connected component of the strict admissible triples $\mathcal A_{5,2}$ defined as in §1 with the new mass and counts. Both endpoints are excluded primary collisions. The strict supremum $C_+$ is finite and absent. The regularized curve contains collision-free periodic solutions above $C_+$ with a retrograde left outer symmetry hit.
 
 ### 8.2. Regularized shooting at $X = 0.113$ and 432-bit contraction certificate
 
 At a junction point in the second half-period set
 $$x = X = 0.113, \qquad y = Y, \qquad \dot y = w, \qquad \dot x = v = -\sqrt{2\Omega_\mu(X, Y) - C - w^2}.$$
-The left Levi-Civita chart ($m = \mu$, $du/d\tau = R = a^2 + b^2$) integrates forward from $(X, Y, v, w)$ for regularized duration $T$; the right chart ($m = 1 - \mu$) integrates backward after $x \mapsto -x$ from $(-X, Y, v, -w)$ for regularized duration $S$, using the exact initial lift
+The left Levi-Civita chart ($m = \mu$, $du/d\tau = R = a^2 + b^2$) integrates forward from $(X, Y, v, w)$ for regularized duration $T$. The right chart ($m = 1 - \mu$) integrates backward after $x \mapsto -x$ from $(-X, Y, v, -w)$ for regularized duration $S$, using the exact initial lift
 $$d = X_c + m, \quad r = \sqrt{d^2 + Y^2}, \quad a = \sqrt{(r + d)/2}, \quad b = \frac{Y}{2a}, \quad p = \frac{a v + b w_c}{2}, \quad q = \frac{a w_c - b v}{2}$$
 and the regularized vector field of Section 2.1 (which conserves $4|U'|^2 - 4 R Q = 2(1 - m)$ for general $w \neq 0$ and remains smooth across $U = 0$). For $Z = (w, T, S, Y)$ and fixed $C$, set
 $$F(Z, C) = \big(a_L(T),\, q_L(T),\, b_R(S),\, p_R(S)\big), \qquad B(Z, C) = b_L(T).$$
 Here $b_R(S) = p_R(S) = 0$ with $a_R(S) \in (-0.63, -0.61)$ and $q_R(S) \in (-0.27, -0.25)$ gives an interior perpendicular symmetry crossing at $x(P/2) = 1 - \mu - a_R(S)^2 > l$ (even right parity $k_2 = 2$), while $a_L(T) = q_L(T) = 0$ gives a left outer perpendicular symmetry crossing at $x_0 = -\mu - B^2$ with $\dot y_0 = 2 p_L(T) / B$ whenever $B \neq 0$.
 
-Using exact integer dyadic ball arithmetic at `BITS = 432` ($I = 2^{432}$, zero floating-point decisions), `verify_collision.py` reads the three exact rational rows $Z_{-1}, Z_0, Z_1$ at $C_i = \bar C + i E$ ($i \in \{-1, 0, 1\}$, $E = 10^{-30}$) from `boxes.txt` and certifies on the closed box $\|Z - Z_0\|_\infty \le 100 E$, $|C - \bar C| \le E$ (using midpoint mean-value restart at $T/2$ on the left chart and preconditioner $A$):
+Using exact integer dyadic ball arithmetic at `BITS = 432` ($M = 2^{432}$, zero floating-point decisions), `verify_collision.py` reads the three exact rational rows $Z_{-1}, Z_0, Z_1$ at $C_i = \bar C + i E$ ($i \in \{-1, 0, 1\}$, $E = 10^{-30}$) from `boxes.txt` and certifies on the closed box $\|Z - Z_0\|_\infty \le 100 E$, $|C - \bar C| \le E$ (using midpoint mean-value restart at $T/2$ on the left chart and preconditioner $A$):
 $$\|I - A F_Z\|_\infty < 0.01, \quad \|A F_C\|_\infty < 75, \quad \|B_Z\|_1 < 16, \quad \|Z_i - Z_0\|_\infty < 74 E, \quad \|A F(Z_i, C_i)\|_\infty < \frac{\rho}{2}$$
 with $\rho = 10^{-63}$. Since $\rho/2 + 75 E + 0.01(100 E) < 100 E$ and $\rho/2 + 0.01\rho < \rho$, the Banach contraction and implicit function theorems yield a unique real-analytic shooting graph $Z(C)$ inside the box with $\|Z(C_i) - Z_i\|_\infty < \rho$, and certify for $\beta(C) = B(Z(C), C)$:
 $$\beta(\bar C - E) \in (-1.5\times 10^{-59}, -1.4\times 10^{-59}) < 0, \qquad \beta(\bar C) \in (9\times 10^{-61}, 1.1\times 10^{-60}) > 0,$$
@@ -396,18 +397,53 @@ On the final $4\%$ of the left chart ($\tau \in [0.96 T, T]$), $p < 0$ and $a_L(
 $$f(s) = \beta(C)\cos(\sqrt{2}\,s) + \int_0^s \frac{\sin(\sqrt{2}(s - u))}{\sqrt{2}}\,g(u)\,du \ge \beta(C)\cos(\sqrt{2}\,s) > 0,$$
 ruling out any hidden axis crossing near the nearly colliding left symmetry hit uniformly as $\beta(C) \downarrow 0$. Combining both charts with time reversal yields $R > 0$ everywhere for $C \in (C_-, C_+)$, $2\cdot 2 + 1 = 5$ prograde downward left outer hits ($x < -\mu, \dot y < 0$), $2\cdot 1 = 2$ prograde upward right outer hits ($x > 1 - \mu, \dot y > 0$), $5$ transverse interior hits, and zero retrograde outer hits.
 
-### 8.4. Planar return hyperbolicity and global maximality without filters or symmetry
+#### Details of the finite check and the reconstruction
 
-In regularized section coordinates $(b_L, q_L)$ at $a_L = 0$ and $(a_R, p_R)$ at $b_R = 0$ (whose event derivatives $f_{(w,Y)} - (f'/e') e_{(w,Y)}$ divide only by $p_L \in (-0.53, -0.52)$ and $q_R \in (-0.27, -0.25)$, avoiding any small physical distance), reversibility gives $\det D\mathcal P_C = 1$ and
-$$\operatorname{tr} D\mathcal P_C = 2 + 4\,\frac{\det(L_1, R_1)\det(R_2, L_2)}{\det L \det R}.$$
-Running `verify_return.py` at `BITS = 432` encloses $-80000 < \operatorname{tr} D\mathcal P_C < -50000$ uniformly over the entire shooting box (with central interval $(-66575.331795, -66575.331784)$). Consequently $D\mathcal P_C - I$ (and $D\mathcal P_C^n - I$ for every $n \ge 1$) is invertible at every orbit on $\Gamma$.
+The enclosure rules in §3 apply with $M=2^{432}$. The four rows of $10^6A$ here are
+$$
+(0,-221634,-77125,194080),\quad(-1899367,542136,-672349,1691927),
+$$
+$$
+(0,-206529,-3781158,-175984),\quad(0,-6068,49029,-123379).
+$$
+The wide runs take 1000 left steps at order 32 and 300 right steps at order 25. Each point run uses 1000 base left steps at order 83, halving steps on 0–8% and 76–95%, and 300 right steps at order 62. At the wide left midpoint the centre enclosure $H_0$ is enlarged by the product of the interval matrix $[H_w,H_Y,H_C,V(H)]$ and the centred box of radii $(100,100,1,50)E$. Here $V$ is the vector field. This mean-value bound accounts for the varying midpoint time $T/2$. Restart with four independent state columns and one explicit $C$ column. For the second flow $G$ compose the fixed-duration derivatives as $G_H H_i+\mathbf1_{i=C}G_C$ for $i=w,Y,C$. Autonomy gives the derivative in total $T$ as the final field. The right leg uses the unsplit rule. The comparisons determining success are integer or rational.
 
-- **Maximality in $\mathcal S$ and in the space of all collision-free periodic pairs $(z, P)$:** Relative openness in $\mathcal S$ follows from local event recovery of $(w, Y, C, T, S)$ at $x = 0.113$ ($v < 0$), and relative openness of the phase-saturated family $\widetilde\Gamma = \{(\phi_t(z), n P) : (z, P) \in \Gamma, t \in \mathbb R\}$ (for fixed $n = 1$, or any fixed repeat) in the space of **all** collision-free planar periodic pairs $(z, P)$ follows directly from invertibility of $D\mathcal P_C - I$ on a transverse flow section with $C$ as parameter. For relative closedness, along any sequence in $\widetilde\Gamma$ converging to a collision-free periodic pair $(z_\infty, P_\infty)$, extracting a subsequence with $C_k \to C_\infty \in [C_-, C_+]$ cannot reach $C_\pm$ because $\min_{t \in [0, P_k]} r_1(\phi_t(z_k)) \le \beta(C_k)^2 \to 0$, whereas continuous dependence on a compact time interval bounds $r_1$ strictly away from zero near $(z_\infty, P_\infty)$; thus $C_\infty \in (C_-, C_+)$ and $(z_\infty, P_\infty) \in \widetilde\Gamma$.
-- **Endpoint collision asymptotics:** As $C \to C_\pm$, $4 p_L(T)^2 \to 2(1 - \mu)$ cancels the singular potential $2(1 - \mu)/\beta^2$ in $C = x_0^2 + 2(1 - \mu)/\beta^2 + 2\mu/(1 + \beta^2) - 4 p_L^2/\beta^2$, giving finite limiting Jacobi constant $C_\pm$, finite positive period limit $P(C_\pm) \in (0, 36.4)$, $(x_0, C)$ tangent $(0, 1)$ ($dC / ds_{(x_0, C)} \to 1$), and $\dot y_0 = 2 p_L / \beta \to -\infty$. Hence $\sup C = C_+$ is unattained even on the maximal unrestricted collision-free periodic-orbit branch. $\square$
+Here are the axis tests from `geo` in percent of each chart. Each sign holds on a closed range, including common endpoints.
 
-## 9. Complete Verification Suite
+| Leg | Tests isolating $a=0$ | Tests isolating $b=0$ |
+|---|---|---|
+| Left | $a>0$ to 14, $p<0,b>0$ on 14–19, $a<0$ on 19–60, $p>0,b<0$ on 60–65, $a>0$ on 65–96, $p<0,R<1/4$ on 96–100 | $b>0$ to 34, $q<0,a<0$ on 34–40, $b<0$ on 40–76, $q>0,a>0$ on 76–81, $b>0$ on 81–96 |
+| Right | $a>0$ to 28, $p<0,b>0$ on 28–33, $a<0$ thereafter | $b>0$ to 94, $q<0$ thereafter |
 
-In addition to the $(5, 5)$ verifiers of Section 7, `verify_collision.py` (with `boxes.txt`) and `verify_return.py` certify all 432-bit integer dyadic Taylor-tube, Banach-contraction, geometry, sign-change, and planar-return trace bounds for the collision-bounded $(5, 2)$ family using only the Python standard library (`python3 -IB verify_collision.py && python3 -IB verify_return.py`).
+The endpoint equations and these strict derivative signs give one zero in each indicated interior bracket. At the right end $b(S)=0$, $q<0$ implies positivity immediately before it. At the left end the comparison in §8.3 handles $b$. The interior hits are separated from both primaries. Each interior $a$ zero has $bp<0$. The chart formula $\dot y=2p/b$ and reversal on the right give the claimed outer directions. At $b=0$, the chart derivative is $2q/a\ne0$. The two left interior $b$ zeros are reflected, while the terminal right $b$ zero is counted once. This gives the five inner hits. The flights match at $x=.113$ and are closed by $\mathcal R$ as in §5.1.
+
+On the right the physical abscissa exceeds $.09$, and on the left it decreases through $l$ in the first percent since $bq-ap>0$ there and $x<.076$ thereafter. For $|s|\le.15$, $r_1(l,s)<.545$ and $r_2(l,s)<.503$, so $2\Omega(l,s)>2(.554)/.545+2(.445)/.503>3.7$. Also $C_{\min}\le2\Omega(l,1)\le3+.077^2$. This proves the full passage condition and strict window. The unique positive passage proves least period as in §5.2.
+
+### 8.4. Component proof, endpoint limits and continuation
+
+The image in the triples is connected and non-singleton since $C$ is its continuous inverse parameter. At each member the local event $x=.113$ at the junction has negative horizontal velocity. For nearby admissible triples it recovers $w,Y,C$ continuously. Integrating $dt/r_1,dt/r_2$ on the corresponding arcs recovers $T,S$, since the reference orbit has strictly positive distances on a compact interval. Lift continuously from the specified square root at the junction. The two terminal rays persist locally, so symmetry forces $F=0$. The parameters stay interior to the box and $C$ stays in the open interval locally. Uniqueness in §8.2 proves relative openness.
+
+At either end $\beta\to0^+$ and $-.53<p_L<-.52$, giving
+$$
+x_0=-\mu-\beta^2\longrightarrow-\mu,\qquad \dot y_0=2p_L/\beta\longrightarrow-\infty .
+$$
+The period extends continuously by the integrals of $R$. It has positive limits below $2(.7)(19+7)=36.4$ since the integrands start positive. At collision $4p_L^2=2(1-\mu)$ and $R\sim p_L(T)^2(T-\tau)^2$, so this is an actual finite-time primary collision. A sequence convergent in the strict space has a subsequence with energies converging in the closed energy interval. These endpoint limits exclude both boundary values. An interior limit is in $\Gamma$ by continuity. Relative closedness and openness give the full component as in §6. This proves nonattainment. The prograde arc is maximal within this collision-free classical graph. Physical collision prevents a classical extension through either endpoint. This says nothing about the maximum of the collision-ejection continuation.
+
+**What the continuation does.** The single analytic $Z(C)$ of §8.2 passes smoothly through both bounding zeros, with $C$ itself a regular parameter. The terminal conditions at $U=0$ are consistent with regularized reflection since $(a,b,p,q)\mapsto(-a,b,p,-q)$ reverses (1) and fixes $a=q=0$. Away from that terminal point the axis tests rule out collision even when $\beta\le0$. In the last 4% on the left $a>0$ before $T$, independently of the sign of $b$. Thus whenever $\beta<0$ the lifted solution again gives a collision-free periodic orbit. Its left symmetry hit has $\dot y_0=2p_L/\beta>0$. In particular this holds on an interval about $\bar C+E$ within the box, at energies strictly above $C_+$. The same argument applies at $\bar C-E$. The three comparison signs suffice for these statements. We do not infer the number or multiplicities of all intervening zeros from those signs. There is no extremum of $C$ at the regularized collision. $\square$
+
+### 8.5. Supplementary planar return bound on the open arc
+
+At fixed $C$ use $(w,Y)$ at the junction. Let $L,R$ be the event derivatives to $(b_L,q_L)$ at $a_L=0$ and $(a_R,p_R)$ at $b_R=0$, respectively. For event $e=0$ and output $f$ the projected derivative is $f_{(w,Y)}-(f'/e') e_{(w,Y)}$. The divisors are $p_L$ and $q_R$, both strictly negative. On $\Gamma$ these are regular sections. Reversal acts by $D_0=\operatorname{diag}(1,-1)$ in each pair. The half-map derivative in backward time is $M=RL^{-1}$. The full backward return is $D_0M^{-1}D_0M$. It has determinant one and thus the same trace as the forward return. With subscripts denoting rows this gives
+$$
+\operatorname{tr}D\mathcal P_C=2+4\,\frac{\det(L_1,R_1)\det(R_2,L_2)}{\det L\det R}.
+$$
+The verifier `verify_return.py` repeats the wide derivative calculation with an order-42 centre midpoint enclosure. It tests $-80000<\operatorname{tr}D\mathcal P_C<-50000$ on the open arc using the box enclosures. This excludes unit multipliers there. It gives no bound along a distant continuation.
+
+## 9. Separate continuation result and verification
+
+[The equal-mass proof](SIX.md) and [its interval certificate](six/CERTIFICATE.md) give an independent branch theorem. At $\mu=1/2$ a strict $(6,6)$ germ lies on a collision-free analytic circle in the regularized periodic-orbit space. Continuing along the same smooth branch, the maximum $3.9473<C_{\rm top}<3.9476$ is a pitchfork. Switching to the exchange-invariant parent gives higher $C$. In particular this circle is not offered as a connected component counterexample. The two strict components above suffice for PC-90171.
+
+The commands in [README.md](README.md) reproduce the checks. None of the exploratory traces are hypotheses in these proofs.
 
 ## References
 
@@ -415,4 +451,5 @@ In addition to the $(5, 5)$ verifiers of Section 7, `verify_collision.py` (with 
 2. S. D. Ross and M. Roberts-Tsoukkas, *Stable, low-energy prograde Earth-Moon cycler orbits*, AAS/AIAA Astrodynamics Specialist Conference, Boston (2025), paper AAS 25-621, Definition 1. Author PDF `https://ross.aoe.vt.edu/papers/ross-roberts-tsoukkas-2025-AAS-25-621.pdf`. The consulted conference copy and author listing give the paper number.
 3. W. S. Koon, M. W. Lo, J. E. Marsden and S. D. Ross, *Heteroclinic connections between periodic orbits and resonance transitions in celestial mechanics*, Chaos **10**, 427–469 (2000), DOI `10.1063/1.166509`.
 4. R. Pinho, *Switching periodic orbits for hypothetical test particles across Gaia DR4 binaries (elliptic restricted three-body problem)*, Zenodo (2026), DOI `10.5281/zenodo.25146482`. Metadata and accompanying research report.
+
 
